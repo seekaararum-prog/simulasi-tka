@@ -789,6 +789,7 @@ function submitQuiz() {
     });
 
     let salah = 30 - benar;
+    let nilai = (benar / currentQuestions.length) * 100;
 
     document.getElementById("nilai").textContent =
         nilai.toFixed(0);
