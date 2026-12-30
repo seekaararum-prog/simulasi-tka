@@ -1,0 +1,829 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bank Soal Online - Kelas 6 SD</title>
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f3f6fc;
+    color: #26334a;
+    padding: 20px 15px;
+}
+
+.container {
+    max-width: 850px;
+    margin: auto;
+}
+
+header {
+    background: linear-gradient(135deg,#4169e1,#8068e9);
+    color: white;
+    text-align: center;
+    padding: 35px 20px;
+    border-radius: 18px;
+    margin-bottom: 22px;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.page {
+    display: none;
+}
+
+.page.active {
+    display: block;
+}
+
+.welcome {
+    background: white;
+    border-radius: 15px;
+    padding: 25px;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.subjects {
+    display: grid;
+    grid-template-columns: repeat(2,1fr);
+    gap: 15px;
+}
+
+.subject-card {
+    background: white;
+    border: 2px solid transparent;
+    border-radius: 15px;
+    padding: 30px 15px;
+    text-align: center;
+    cursor: pointer;
+    transition: .2s;
+}
+
+.subject-card:hover {
+    border-color: #4169e1;
+    transform: translateY(-3px);
+}
+
+.subject-card .emoji {
+    font-size: 45px;
+    margin-bottom: 15px;
+}
+
+.subject-card h3 {
+    margin-bottom: 8px;
+}
+
+.subject-card p {
+    font-size: 13px;
+    color: #8490a5;
+}
+
+.info {
+    background: white;
+    padding: 20px;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+input[type="text"] {
+    width: 100%;
+    padding: 13px;
+    margin-top: 12px;
+    border: 1px solid #dce2ee;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+.progress-box {
+    background: white;
+    padding: 18px;
+    border-radius: 13px;
+    margin-bottom: 18px;
+}
+
+.progress-text {
+    display: flex;
+    justify-content: space-between;
+    font-size: 14px;
+    margin-bottom: 10px;
+}
+
+.progress {
+    background: #e6eaf2;
+    height: 9px;
+    border-radius: 20px;
+    overflow: hidden;
+}
+
+.progress-bar {
+    background: #4169e1;
+    width: 0%;
+    height: 100%;
+    transition: .3s;
+}
+
+.question {
+    background: white;
+    padding: 22px;
+    border-radius: 13px;
+    margin-bottom: 15px;
+}
+
+.question h3 {
+    font-size: 16px;
+    line-height: 1.6;
+    margin-bottom: 16px;
+}
+
+.options {
+    display: grid;
+    gap: 10px;
+}
+
+.option {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 13px;
+    border: 1px solid #dce2ee;
+    border-radius: 9px;
+    cursor: pointer;
+}
+
+.option:hover {
+    background: #f1f4ff;
+}
+
+.option.selected {
+    background: #eaf0ff;
+    border-color: #4169e1;
+}
+
+.option input {
+    accent-color: #4169e1;
+}
+
+button {
+    padding: 13px 20px;
+    border: none;
+    border-radius: 9px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.primary {
+    background: #4169e1;
+    color: white;
+}
+
+.secondary {
+    background: #e9edf5;
+    color: #34415b;
+}
+
+.submit-btn {
+    width: 100%;
+    margin: 20px 0;
+}
+
+.submit-btn:disabled {
+    background: #aab5ce;
+    cursor: not-allowed;
+}
+
+.result {
+    display: none;
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    margin-top: 20px;
+}
+
+.score {
+    text-align: center;
+    padding: 25px;
+    background: #edf2ff;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.score h2 {
+    font-size: 45px;
+    color: #4169e1;
+    margin: 12px;
+}
+
+.answer-review {
+    border: 1px solid #e0e5ef;
+    padding: 15px;
+    border-radius: 10px;
+    margin-top: 12px;
+    line-height: 1.8;
+    font-size: 14px;
+}
+
+.correct {
+    color: #16834a;
+    font-weight: bold;
+}
+
+.wrong {
+    color: #d43d48;
+    font-weight: bold;
+}
+
+.explanation {
+    color: #58647a;
+    margin-top: 5px;
+}
+
+.action-buttons {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+
+.action-buttons button {
+    flex: 1;
+}
+
+footer {
+    text-align: center;
+    padding: 25px;
+    color: #8490a5;
+    font-size: 13px;
+}
+
+@media(max-width:550px) {
+    header h1 {
+        font-size: 22px;
+    }
+
+    .subjects {
+        grid-template-columns: 1fr;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+    <h1>📚 BANK SOAL ONLINE</h1>
+    <p>Media Latihan dan Evaluasi Pembelajaran</p>
+    <p>Khusus Siswa Kelas 6 SD</p>
+</header>
+
+<!-- HALAMAN AWAL -->
+<section id="home" class="page active">
+
+    <div class="welcome">
+        <h2>Selamat Datang!</h2>
+        <p style="margin-top:10px;color:#718096">
+            Silakan pilih mata pelajaran yang ingin kamu kerjakan.
+        </p>
+    </div>
+
+    <div class="subjects">
+
+        <div class="subject-card" onclick="startQuiz('matematika')">
+            <div class="emoji">🔢</div>
+            <h3>Matematika</h3>
+            <p>30 Soal Pilihan Ganda</p>
+            <p style="margin-top:12px;color:#4169e1">
+                Mulai Mengerjakan →
+            </p>
+        </div>
+
+        <div class="subject-card" onclick="startQuiz('indonesia')">
+            <div class="emoji">📖</div>
+            <h3>Bahasa Indonesia</h3>
+            <p>30 Soal Pilihan Ganda</p>
+            <p style="margin-top:12px;color:#4169e1">
+                Mulai Mengerjakan →
+            </p>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- HALAMAN KUIS -->
+<section id="quizPage" class="page">
+
+    <button class="secondary" onclick="goHome()">← Kembali</button>
+
+    <div class="welcome" style="margin-top:15px">
+        <h2 id="quizTitle"></h2>
+        <p>Kerjakan semua soal dengan teliti.</p>
+    </div>
+
+    <div class="info">
+        <strong>Nama Peserta</strong>
+        <input type="text" id="nama" placeholder="Masukkan nama lengkap">
+    </div>
+
+    <div class="progress-box">
+        <div class="progress-text">
+            <span>Progres Pengerjaan</span>
+            <strong id="progressText">0/30 soal</strong>
+        </div>
+
+        <div class="progress">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+    </div>
+
+    <div id="quiz"></div>
+
+    <button class="primary submit-btn"
+    id="submitBtn" onclick="submitQuiz()" disabled>
+        Submit Jawaban
+    </button>
+
+</section>
+
+<!-- HALAMAN HASIL -->
+<section id="resultPage" class="page">
+
+    <div class="result" id="result" style="display:block">
+
+        <h2>Hasil Pengerjaan Kuis</h2>
+
+        <div class="score">
+            <p>Nilai Akhir</p>
+            <h2 id="nilai">0</h2>
+            <p id="status"></p>
+        </div>
+
+        <div style="line-height:2">
+            <p id="jumlahBenar"></p>
+            <p id="jumlahSalah"></p>
+            <p id="namaHasil"></p>
+        </div>
+
+        <h3 style="margin-top:25px">
+            Kunci Jawaban dan Pembahasan
+        </h3>
+
+        <div id="review"></div>
+
+        <div class="action-buttons">
+            <button class="secondary" onclick="goHome()">
+                Kembali ke Menu
+            </button>
+
+            <button class="primary" onclick="location.reload()">
+                Selesai
+            </button>
+        </div>
+
+    </div>
+
+</section>
+
+<footer>
+    © 2026 Bank Soal Online | Kelas 6 SD
+</footer>
+
+</div>
+
+<script>
+
+// ==================================
+// BANK SOAL MATEMATIKA
+// ==================================
+
+const matematika = [
+
+["Hasil dari 245 + 378 adalah ...",
+["613","623","633","643"],1,"245 + 378 = 623."],
+
+["Hasil dari 850 - 275 adalah ...",
+["565","575","585","595"],1,"850 - 275 = 575."],
+
+["Hasil dari 24 × 15 adalah ...",
+["340","350","360","370"],2,"24 × 15 = 360."],
+
+["Hasil dari 720 : 12 adalah ...",
+["50","55","60","65"],2,"720 : 12 = 60."],
+
+["Hasil dari 3/4 + 1/4 adalah ...",
+["1/2","1","1 1/4","2"],1,"4/4 = 1."],
+
+["Hasil dari 5/6 - 2/6 adalah ...",
+["1/6","2/6","3/6","4/6"],2,"5/6 - 2/6 = 3/6."],
+
+["Bentuk desimal dari 3/4 adalah ...",
+["0,25","0,50","0,75","0,80"],2,"3 : 4 = 0,75."],
+
+["25% dari 200 adalah ...",
+["25","40","50","75"],2,"25/100 × 200 = 50."],
+
+["FPB dari 24 dan 36 adalah ...",
+["6","8","12","18"],2,"FPB dari 24 dan 36 adalah 12."],
+
+["KPK dari 8 dan 12 adalah ...",
+["16","20","24","36"],2,"KPK dari 8 dan 12 adalah 24."],
+
+["Keliling persegi dengan sisi 12 cm adalah ...",
+["36 cm","48 cm","54 cm","60 cm"],1,"4 × 12 = 48 cm."],
+
+["Luas persegi dengan sisi 9 cm adalah ...",
+["72 cm²","81 cm²","90 cm²","99 cm²"],1,"9 × 9 = 81 cm²."],
+
+["Luas persegi panjang dengan panjang 15 cm dan lebar 8 cm adalah ...",
+["100 cm²","110 cm²","120 cm²","130 cm²"],2,"15 × 8 = 120 cm²."],
+
+["Keliling persegi panjang dengan panjang 10 cm dan lebar 5 cm adalah ...",
+["25 cm","30 cm","35 cm","40 cm"],1,"2 × (10 + 5) = 30 cm."],
+
+["Luas segitiga dengan alas 12 cm dan tinggi 8 cm adalah ...",
+["40 cm²","48 cm²","56 cm²","96 cm²"],1,"1/2 × 12 × 8 = 48 cm²."],
+
+["Volume kubus dengan rusuk 5 cm adalah ...",
+["25 cm³","75 cm³","100 cm³","125 cm³"],3,"5 × 5 × 5 = 125 cm³."],
+
+["Volume balok dengan ukuran 10 cm × 5 cm × 4 cm adalah ...",
+["100 cm³","150 cm³","200 cm³","250 cm³"],2,"10 × 5 × 4 = 200 cm³."],
+
+["Luas permukaan kubus dengan rusuk 6 cm adalah ...",
+["144 cm²","180 cm²","216 cm²","240 cm²"],2,"6 × 6² = 216 cm²."],
+
+["3 kilometer sama dengan ... meter.",
+["300","1.000","2.000","3.000"],3,"3 × 1.000 = 3.000 meter."],
+
+["2 jam 30 menit sama dengan ... menit.",
+["120","130","150","180"],2,"120 + 30 = 150 menit."],
+
+["Rata-rata dari 70, 80, dan 90 adalah ...",
+["75","80","85","90"],1,"240 : 3 = 80."],
+
+["Modus dari data 6, 7, 8, 8, 9 adalah ...",
+["6","7","8","9"],2,"Angka 8 paling sering muncul."],
+
+["Median dari data 4, 6, 7, 8, 10 adalah ...",
+["6","7","8","10"],1,"Nilai tengah adalah 7."],
+
+["Suhu 28°C turun 5°C. Suhu sekarang adalah ...",
+["21°C","22°C","23°C","24°C"],2,"28 - 5 = 23°C."],
+
+["Perbandingan buku Ani dan Budi adalah 2 : 3. Jika buku Ani 10, buku Budi adalah ...",
+["12","15","18","20"],1,"10 : 2 = 5, kemudian 3 × 5 = 15."],
+
+["Mobil menempuh 120 km dalam 2 jam. Kecepatannya adalah ...",
+["40 km/jam","50 km/jam","60 km/jam","70 km/jam"],2,"120 : 2 = 60 km/jam."],
+
+["Hasil dari 2,5 + 1,75 adalah ...",
+["3,25","4,00","4,25","4,50"],2,"2,5 + 1,75 = 4,25."],
+
+["Hasil dari 3² + 4² adalah ...",
+["12","25","36","49"],1,"9 + 16 = 25."],
+
+["120 pensil, 1/3 bagian terjual. Sisanya adalah ...",
+["40","60","80","90"],2,"120 - 40 = 80 pensil."],
+
+["Bak berisi 200 liter air. Sebanyak 25% digunakan. Sisanya adalah ...",
+["50 liter","100 liter","150 liter","175 liter"],2,"200 - 50 = 150 liter."]
+
+];
+
+// ==================================
+// BANK SOAL BAHASA INDONESIA
+// ==================================
+
+const indonesia = [
+
+["Ide pokok dalam sebuah paragraf disebut juga ...",
+["Kalimat penjelas","Gagasan utama","Kalimat tanya","Kesimpulan"],1,"Ide pokok adalah gagasan utama yang menjadi inti paragraf."],
+
+["Kalimat yang berisi informasi berdasarkan kenyataan disebut ...",
+["Opini","Fakta","Saran","Pendapat"],1,"Fakta dapat dibuktikan kebenarannya."],
+
+["Antonim dari kata rajin adalah ...",
+["Tekun","Giat","Malas","Pintar"],2,"Rajin berlawanan arti dengan malas."],
+
+["Sinonim dari kata indah adalah ...",
+["Buruk","Cantik","Jelek","Kotor"],1,"Indah memiliki makna serupa dengan cantik."],
+
+["Tanda baca yang digunakan pada akhir kalimat tanya adalah ...",
+["Titik","Koma","Tanda seru","Tanda tanya"],3,"Kalimat tanya diakhiri tanda tanya (?)."],
+
+["Kata baku dari 'apotik' adalah ...",
+["Apotik","Apotek","Apotique","Apotiek"],1,"Bentuk baku adalah apotek."],
+
+["Kata baku dari 'ijin' adalah ...",
+["Ijin","Izen","Izin","Ijinan"],2,"Bentuk baku adalah izin."],
+
+["Kalimat yang digunakan untuk meminta informasi disebut ...",
+["Kalimat perintah","Kalimat tanya","Kalimat berita","Kalimat larangan"],1,"Kalimat tanya digunakan untuk menanyakan sesuatu."],
+
+["Tokoh yang memiliki peran utama dalam cerita disebut ...",
+["Tokoh tambahan","Tokoh utama","Penonton","Narator"],1,"Tokoh utama menjadi pusat cerita."],
+
+["Tempat dan waktu terjadinya peristiwa dalam cerita disebut ...",
+["Tema","Amanat","Latar","Alur"],2,"Latar meliputi tempat, waktu, dan suasana."],
+
+["Pesan yang ingin disampaikan penulis dalam cerita disebut ...",
+["Tema","Amanat","Tokoh","Alur"],1,"Amanat merupakan pesan atau pelajaran dalam cerita."],
+
+["Urutan peristiwa dalam sebuah cerita disebut ...",
+["Latar","Alur","Tema","Judul"],1,"Alur adalah rangkaian peristiwa dalam cerita."],
+
+["Pantun terdiri atas ... baris dalam satu bait.",
+["2","3","4","5"],2,"Pantun umumnya terdiri atas empat baris."],
+
+["Baris pertama dan kedua pada pantun disebut ...",
+["Isi","Sampiran","Amanat","Judul"],1,"Dua baris pertama adalah sampiran."],
+
+["Baris ketiga dan keempat pada pantun disebut ...",
+["Sampiran","Isi","Pembuka","Penutup"],1,"Dua baris terakhir merupakan isi pantun."],
+
+["Persamaan bunyi pada akhir baris puisi disebut ...",
+["Rima","Tema","Latar","Alur"],0,"Rima adalah pengulangan bunyi dalam puisi."],
+
+["Orang yang memberikan informasi saat wawancara disebut ...",
+["Pewawancara","Narasumber","Pembaca","Penulis"],1,"Narasumber adalah orang yang memberikan informasi."],
+
+["Kegiatan tanya jawab untuk memperoleh informasi disebut ...",
+["Diskusi","Wawancara","Pidato","Debat"],1,"Wawancara dilakukan melalui tanya jawab."],
+
+["Kata tanya untuk menanyakan tempat adalah ...",
+["Siapa","Kapan","Di mana","Mengapa"],2,"Di mana digunakan untuk menanyakan tempat."],
+
+["Kata tanya untuk menanyakan alasan adalah ...",
+["Apa","Mengapa","Siapa","Kapan"],1,"Mengapa digunakan untuk menanyakan alasan."],
+
+["Ringkasan dari suatu bacaan disebut ...",
+["Kesimpulan","Percakapan","Pengumuman","Judul"],0,"Kesimpulan berisi inti atau hasil pemahaman bacaan."],
+
+["Surat yang digunakan untuk keperluan resmi disebut ...",
+["Surat pribadi","Surat resmi","Surat keluarga","Surat tidak resmi"],1,"Surat resmi digunakan dalam keperluan formal."],
+
+["Bagian surat yang berisi tujuan surat disebut ...",
+["Salam penutup","Alamat tujuan","Tanda tangan","Isi surat"],1,"Alamat tujuan menunjukkan penerima surat."],
+
+["Teks yang berisi langkah-langkah melakukan sesuatu disebut ...",
+["Teks cerita","Teks prosedur","Teks puisi","Teks berita"],1,"Teks prosedur menjelaskan langkah melakukan kegiatan."],
+
+["Kata penghubung yang menyatakan sebab adalah ...",
+["Tetapi","Karena","Kemudian","Dan"],1,"Karena menghubungkan sebab dengan akibat."],
+
+["Kalimat 'Tolong tutup pintu itu!' termasuk kalimat ...",
+["Tanya","Berita","Perintah","Seruan"],2,"Kalimat tersebut berisi permintaan atau perintah."],
+
+["Gagasan yang belum tentu benar dan merupakan pendapat disebut ...",
+["Fakta","Opini","Data","Bukti"],1,"Opini merupakan pendapat atau pandangan seseorang."],
+
+["Judul yang baik harus sesuai dengan ...",
+["Panjang paragraf","Isi bacaan","Jumlah halaman","Nama penulis"],1,"Judul harus menggambarkan isi bacaan."],
+
+["Teks yang menyampaikan peristiwa aktual disebut ...",
+["Cerpen","Berita","Pantun","Dongeng"],1,"Teks berita menyampaikan informasi tentang peristiwa."],
+
+["Tujuan utama membaca teks adalah ...",
+["Menghabiskan waktu","Memperoleh informasi","Menghafal semua kata","Menghindari tugas"],1,"Membaca membantu memperoleh informasi dan pengetahuan."]
+
+];
+
+// ==================================
+// SISTEM KUIS
+// ==================================
+
+let currentQuestions = [];
+let answers = {};
+let currentSubject = "";
+
+function showPage(id) {
+
+    document.querySelectorAll(".page").forEach(page => {
+        page.classList.remove("active");
+    });
+
+    document.getElementById(id).classList.add("active");
+
+    window.scrollTo(0,0);
+}
+
+function startQuiz(subject) {
+
+    currentSubject = subject;
+
+    currentQuestions = subject === "matematika"
+        ? matematika
+        : indonesia;
+
+    answers = {};
+
+    document.getElementById("quizTitle").textContent =
+        subject === "matematika"
+        ? "🔢 Kuis Matematika"
+        : "📖 Kuis Bahasa Indonesia";
+
+    document.getElementById("nama").value = "";
+
+    document.getElementById("submitBtn").disabled = true;
+
+    document.getElementById("submitBtn").textContent =
+        "Submit Jawaban";
+
+    renderQuestions();
+
+    updateProgress();
+
+    showPage("quizPage");
+}
+
+function renderQuestions() {
+
+    const quiz = document.getElementById("quiz");
+
+    quiz.innerHTML = "";
+
+    currentQuestions.forEach((item,index) => {
+
+        let html = `
+        <div class="question">
+
+        <h3>${index+1}. ${item[0]}</h3>
+
+        <div class="options">
+        `;
+
+        item[1].forEach((option,i) => {
+
+            html += `
+            <label class="option" id="opt-${index}-${i}">
+
+            <input type="radio"
+            name="q${index}"
+            value="${i}"
+            onchange="selectAnswer(${index},${i})">
+
+            <span>
+            ${String.fromCharCode(65+i)}. ${option}
+            </span>
+
+            </label>
+            `;
+
+        });
+
+        html += `</div></div>`;
+
+        quiz.innerHTML += html;
+
+    });
+
+}
+
+function selectAnswer(q,value) {
+
+    answers[q] = value;
+
+    currentQuestions[q][1].forEach((_,i) => {
+
+        document.getElementById(`opt-${q}-${i}`)
+        .classList.toggle("selected",i === value);
+
+    });
+
+    updateProgress();
+
+}
+
+function updateProgress() {
+
+    let total = Object.keys(answers).length;
+
+    document.getElementById("progressText").textContent =
+        `${total}/30 soal`;
+
+    document.getElementById("progressBar").style.width =
+        `${total/30*100}%`;
+
+    document.getElementById("submitBtn").disabled =
+        total !== 30;
+
+}
+
+function submitQuiz() {
+
+    const nama = document.getElementById("nama").value.trim();
+
+    if(!nama) {
+        alert("Silakan isi nama peserta terlebih dahulu!");
+        document.getElementById("nama").focus();
+        return;
+    }
+
+    if(Object.keys(answers).length !== 30) {
+        alert("Masih ada soal yang belum dijawab!");
+        return;
+    }
+
+    if(!confirm("Apakah kamu yakin ingin mengumpulkan semua jawaban?")) {
+        return;
+    }
+
+    let benar = 0;
+    let review = "";
+
+    currentQuestions.forEach((item,index) => {
+
+        let userAnswer = Number(answers[index]);
+
+        let key = item[2];
+
+        let isCorrect = userAnswer === key;
+
+        if(isCorrect) benar++;
+
+        review += `
+        <div class="answer-review">
+
+        <strong>Soal ${index+1}</strong>
+
+        <p>${item[0]}</p>
+
+        <p>Jawaban kamu:
+        <span class="${isCorrect?'correct':'wrong'}">
+        ${String.fromCharCode(65+userAnswer)}.
+        ${item[1][userAnswer]}
+        </span></p>
+
+        <p>Kunci jawaban:
+        <span class="correct">
+        ${String.fromCharCode(65+key)}.
+        ${item[1][key]}
+        </span></p>
+
+        <div class="explanation">
+        Pembahasan: ${item[3]}
+        </div>
+
+        </div>
+        `;
+
+    });
+
+    let salah = 30 - benar;
+
+    document.getElementById("nilai").textContent =
+        nilai.toFixed(0);
+
+    document.getElementById("status").textContent =
+        "Selamat mengerjakan, " + nama + "!";
+
+    document.getElementById("jumlahBenar").textContent =
+        "Jawaban benar: " + benar + " soal";
+
+    document.getElementById("jumlahSalah").textContent =
+        "Jawaban salah: " + salah + " soal";
+
+    document.getElementById("namaHasil").textContent =
+        "Nama peserta: " + nama;
+
+    document.getElementById("review").innerHTML = review;
+
+    document.querySelectorAll("#quiz input").forEach(input => {
+        input.disabled = true;
+    });
+
+    showPage("resultPage");
+
+}
+
+function goHome() {
+
+    answers = {};
+
+    showPage("home");
+
+}
+
+</script>
+
+</body>
+</html>
